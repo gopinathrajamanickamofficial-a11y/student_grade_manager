@@ -20,15 +20,9 @@ def get_valid_mark():
             mark = float(input("Enter the student's mark (0-100): "))
             if 0 <= mark <= 100:
                 return mark
-            else:
-                print("Mark must be between 0 and 100. Please try again.")
+            print("Mark must be between 0 and 100. Please try again.")
         except ValueError:
             print("Invalid input. Please enter a numeric value.")
-            continue
-        if mark < 0 or mark > 100:
-            print("Mark must be between 0 and 100. Please try again.")
-            continue
-        return mark
 
 def add_student():
     while True:
@@ -66,21 +60,16 @@ def show_results():
 
     for student in students:
         mark_display = format_mark(student['mark'])
-        print(
-            f"{student['name']:<20} "
-            f"{mark_display: >8} "
-            f"{student['grade']: >6}"
-        )
+        print(f"{student['name']:<20}{mark_display: >8}{student['grade']: >6}")
+    marks = [student['mark'] for student in students]
+    average_mark = sum(marks) / len(marks)
+    highest_mark = max(marks)
+    lowest_mark = min(marks)
 
-        marks = [student['mark'] for student in students]
-        average_mark = sum(marks) / len(marks)
-        highest_mark = max(marks)
-        lowest_mark = min(marks)
-
-        print("\nStatistics:")
-        print(f"Average Mark: {format_mark(average_mark)}")
-        print(f"Highest Mark: {format_mark(highest_mark)}")
-        print(f"Lowest Mark: {format_mark(lowest_mark)}")
+    print("\nStatistics:")
+    print(f"Average Mark: {format_mark(average_mark)}")
+    print(f"Highest Mark: {format_mark(highest_mark)}")
+    print(f"Lowest Mark: {format_mark(lowest_mark)}")
 
 def main():
     while True:
