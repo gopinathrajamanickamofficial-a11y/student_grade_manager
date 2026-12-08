@@ -2,6 +2,7 @@
 
 students = []
 
+# Function to determine the grade based on the mark
 def get_grade(mark):
     if mark >= 90:
         return 'A'
@@ -14,6 +15,7 @@ def get_grade(mark):
     else:
         return 'F'
 
+# Function to get a valid mark from the user
 def get_valid_mark():
     while True:
         try:
@@ -24,6 +26,7 @@ def get_valid_mark():
         except ValueError:
             print("Invalid input. Please enter a numeric value.")
 
+# Function to add a new student
 def add_student():
     while True:
         name = input("Enter the student's name: ")
@@ -43,11 +46,13 @@ def add_student():
     students.append(student)
     print(f"Student {name} added with mark {mark} and grade {grade}.")
 
+# Function to format the mark for display
 def format_mark(mark):
     if mark.is_integer():
         return str(int(mark))  # Convert to int and then to string if mark is a whole number
     return f"{mark:.1f}"  # Format mark to 2 decimal places
 
+# Function to show the results of all students
 def show_results():
     if not students:
         print("No students in the system.")
@@ -71,6 +76,7 @@ def show_results():
     print(f"Highest Mark: {format_mark(highest_mark)}")
     print(f"Lowest Mark: {format_mark(lowest_mark)}")
 
+# Main function to run the student grade manager
 def main():
     while True:
         print("\nStudent Grade Manager")
@@ -90,5 +96,6 @@ def main():
         else:
             print("Invalid choice. Please try again.")
 
+# Entry point of the program
 if __name__ == "__main__":
     main()
